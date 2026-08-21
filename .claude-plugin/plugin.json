@@ -1,0 +1,14 @@
+{
+  "name": "laconic",
+  "version": "0.1.0",
+  "description": "Comment discipline. Code says what; a comment exists only to say why. Removes restatement, changelog narration, tutorial comments, and banner noise.",
+  "author": {
+    "name": "Asim",
+    "url": "https://github.com/asimar007"
+  },
+  "homepage": "https://github.com/asimar007/laconic",
+  "repository": "https://github.com/asimar007/laconic",
+  "license": "MIT",
+  "keywords": ["comments", "code-quality", "documentation", "review"],
+  "hooks": "./hooks/hooks.json"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "laconic",
+  "description": "Comment discipline for AI agents. A comment earns its line only by saying why.",
+  "owner": {
+    "name": "Asim",
+    "url": "https://github.com/asimar007"
+  },
+  "plugins": [
+    {
+      "name": "laconic",
+      "description": "Code says what; comments say why. Removes restatement, changelog narration, and banner noise.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
