@@ -1,16 +1,11 @@
 {
   "name": "laconic",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "test": "tests"
-  },
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Comment discipline for AI agents. Code says what; a comment exists only to say why.",
+  "license": "MIT",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+    "test": "node --test tests/*.test.js"
+  }
 }
