@@ -5,8 +5,9 @@ description: >
   keep the ones that carry why, and write the why that is missing. Edits files
   in place. Use when the user says "laconic fix", "apply laconic", "fix the
   comments", "clean up the comments", "remove the comment noise", "strip the
-  comments", "de-AI this", or invokes /laconic-fix. For a read-only list with
-  no edits, use laconic-review instead. Comment-only edits; never changes code.
+  comments", "over-commented", "de-AI this", or invokes /laconic-fix. For a
+  read-only list with no edits, use laconic-review instead. Comment-only
+  edits; never changes code.
 ---
 
 # Laconic fix
@@ -23,12 +24,17 @@ is unclear. Note that case in the report and leave the code alone.
 Resolve the target in this order. Stop at the first match:
 
 1. **A path or glob was given** → exactly that.
-2. **Nothing given, `git diff HEAD` non-empty** → the changed lines in those
-   files. Do not touch lines the diff does not reach.
-3. **Nothing given, working tree clean** → the files you edited this session.
-4. **None of the above** → stop and ask. Never sweep the repo on a guess.
+2. **Nothing given** → every source file in the current directory, recursive.
+   Skip `node_modules`, `.git`, `dist`, `build`, `vendor`, `__pycache__`,
+   `.venv`, minified files, and lockfiles.
+3. **More than 15 files resolved** → print the count and the top-level
+   directories, then confirm before editing.
 
-If the resolved target exceeds 10 files, state the count and confirm first.
+Read each resolved file in full and fix every comment in it. Never refuse for
+lack of a git repo.
+
+Terseness is a rule about comments in code, not about how you talk to the user.
+When you need to ask something, be clear and say what to do next.
 
 ## The pass
 
@@ -46,7 +52,7 @@ write it, delete it, reread the code. Was anything lost?
 | `steps`     | "Step 1:", "Step 2:" narration of straight-line code           |
 | `signature` | docstring that only repeats params and return types            |
 | `hedge`     | "for now", "you may want to", "this might not be ideal"        |
-| `corpse`    | commented-out code — delete it, git remembers                  |
+| `corpse`    | commented-out code — delete it, version control remembers      |
 
 **2. Something lost → keep it, cut to the part that was lost.**
 
@@ -82,7 +88,7 @@ else's `why` is worse than leaving their `restates`.**
 
 ## Rules
 
-A comment explaining a name is a bug in the name — note it, do not fix it here.
+A comment explaining a name is a bug in the name — flag it, do not fix it here.
 A comment explaining a block is a bug in the function — same.
 
 Comments describe the code as it is now, never as it was. Never mention the
@@ -90,6 +96,9 @@ session, the request, or the model.
 
 Rewrite a `rot` comment — one that no longer matches the code — to match, or
 delete it. Never leave it wrong.
+
+Match the file's existing comment style: `#` vs `//`, docstring convention,
+line width.
 
 ## Report
 
@@ -118,4 +127,7 @@ chat.
 Comments and docstrings only. Not correctness, not naming, not structure, not
 prose files or commit messages.
 
-Off: "stop laconic" / "normal comments". Undo: `git checkout .`
+There is no automatic undo outside a version-controlled directory. Say so before
+editing more than 5 files in a directory with no `.git`.
+
+Off: "stop laconic" / "normal comments".
